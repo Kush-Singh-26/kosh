@@ -7,8 +7,8 @@ import (
 
 	"github.com/spf13/afero"
 
-	"my-ssg/builder/generators"
-	"my-ssg/builder/utils"
+	"github.com/Kush-Singh-26/kosh/builder/generators"
+	"github.com/Kush-Singh-26/kosh/builder/utils"
 )
 
 func (s *postServiceImpl) generateSocialCard(t socialCardTask) {
@@ -16,10 +16,18 @@ func (s *postServiceImpl) generateSocialCard(t socialCardTask) {
 
 	cachedFile, err := os.Open(cachedCardPath)
 	if err == nil && t.frontmatterHash != "" {
-		defer cachedFile.Close()
+		defer func() {
+			if cerr := cachedFile.Close(); cerr != nil {
+				s.logger.Warn("Failed to close cached file", "path", cachedCardPath, "error", cerr)
+			}
+		}()
 		out, err := s.destFs.Create(t.cardDestPath)
 		if err == nil {
-			defer out.Close()
+			defer func() {
+				if cerr := out.Close(); cerr != nil {
+					s.logger.Warn("Failed to close output file", "path", t.cardDestPath, "error", cerr)
+				}
+			}()
 			if _, err := io.Copy(out, cachedFile); err == nil {
 				if s.cache != nil {
 					if err := s.cache.SetSocialCardHash(t.path, t.frontmatterHash); err != nil {
