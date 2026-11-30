@@ -225,7 +225,14 @@ func (service *contentService) ProcessStreaming(opts ProcessOptions) (*Result, e
 	renderTasks := waitForRenderTasks(renderCollector)
 
 	renderedMath, renderedD2, renderedMermaid := service.renderSSRGlobal(ctx, renderTasks)
-	nav := <-navReady
+	var nav navInfo
+	select {
+	case nav = <-navReady:
+	case <-ctx.Done():
+		// The nav collector skips its send when ctx is already canceled,
+		// so waiting on navReady alone deadlocks a failed build.
+		return nil, ctx.Err()
+	}
 	service.runStreamingRenderPhase(ctx, numWorkers, nav, renderTasks, renderedMath, renderedD2, renderedMermaid)
 
 	if err != nil {
