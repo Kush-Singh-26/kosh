@@ -1,86 +1,66 @@
-# Site Configuration
-title: "Kush Blogs"
-description: "Deep dives into Machine Learning, Systems Engineering, and LLMs by Kush Singh."
-logo: "static/images/kush3.png"
-baseURL: "" # Empty for local dev, GitHub Actions will override this via CLI flag
+# Kosh documentation site
+title: "Kosh"
+description: "A high-performance static site generator in Go with incremental rebuilds, atomic publishing, SSR math and diagrams, and WASM search."
+baseURL: ""
 language: "en"
-contentPrefix: "blogs"
+logo: "static/logo.png"
 
-# Author
-author:
-  name: "Kush Singh"
-  url: "https://kush-singh-26.github.io/"
+outputDir: "public"
+contentDir: "content"
+themeDir: ".."
+theme: "kosh-theme-docs"
+cacheDir: ".kosh-cache"
 
-# Navigation
+contentPrefix: ""
+itemsPerPage: 15
+shouldCompressImages: true
+imageWorkers: 8
+
 navbar:
   home:
-    title: "Kush Singh"
-    btnLabel: "Blogs"
+    title: "Kosh"
+    btnLabel: "Docs"
   section:
-    title: "Kush Blogs"
+    title: "Kosh Docs"
     btnLabel: "Home"
 
 menu:
-  - name: "Portfolio"
-    url: "https://kush-singh-26.github.io/"
+  - name: "Docs"
+    url: "/docs/"
+  - name: "GitHub"
+    url: "https://github.com/Kush-Singh-26/kosh"
     target: "_blank"
-  - name: "Search"
-    id: "search-btn"
-    class: "nav-btn"
-  - name: "Tags"
-    url: "/blogs/tags/"
-  - name: "Graph"
-    url: "/graph.html"
 
 footerMenu:
-  - name: "Portfolio"
-    url: "https://kush-singh-26.github.io/"
-    target: "_blank"
-  - name: "Blogs"
-    url: "/blogs/"
+  - name: "Docs"
+    url: "/docs/"
   - name: "GitHub"
-    url: "https://github.com/Kush-Singh-26"
-    target: "_blank"
-  - name: "RSS Feed"
-    url: "/rss.xml"
+    url: "https://github.com/Kush-Singh-26/kosh"
     target: "_blank"
 
-# Global Features & Generators
+# "Edit this page" links on doc pages
+docRepoURL: "https://github.com/Kush-Singh-26/kosh/edit/main/content"
+
+# D2 diagram palettes (light: Buttered Toast, dark: Dark Mauve)
+d2:
+  lightThemeID: 105
+  darkThemeID: 200
+  scale: 0.7
+
 features:
-  useRawMarkdown: true      # Deploys .md files alongside .html for "View Source"
+  useRawMarkdown: false
   generators:
-    isSitemapEnabled: true        # Auto-generate Google-compatible sitemap
-    isRSSEnabled: true            # Auto-generate RSS feed
-    graph:
-      isEnabled: true      # Generate knowledge graph data
-      showsTags: true
-    isPWAEnabled: true            # Enable Service Workers, Manifest, and Icons
+    isSitemapEnabled: false
+    isRSSEnabled: false
     search:
-      isEnabled: true         # Build the WASM search index
+      isEnabled: true
+    graph:
+      isEnabled: false
 
-# Social Cards (Open Graph Images)
 socialCards:
-  background: "#141816"    # Deep Inky Black/Sage (matches --bg-body)
-  gradient:                # Gradient from Sage Ink to Aged Gold
-    - "#8ba395"            # Sage Ink (matches --accent-primary)
-    - "#b59d6d"            # Aged Gold (matches --accent-secondary)
-  angle: 135               # Gradient angle
-  textColor: "#e1e9e4"     # Slate Text (matches --text-main)
-
-# Build Optimization
-itemsPerPage: 10
-shouldCompressImages: true     # Auto-convert PNG/JPG to optimized WebP
-imageWorkers: 8
-
-# Theme Configuration
-theme: "blog"
-templateDir: "themes/blog/templates"
-staticDir: "themes/blog/static"
-
-# Directory Paths (Optional - defaults shown below)
-# contentDir: "content"      # Source content directory
-# outputDir: "public"        # Build output directory  
-# cacheDir: ".kosh-cache"    # Cache directory for incremental builds
-
-# Build Metadata (Managed by SSG)
-buildVersion: 0
+  background: "#171008"
+  gradient:
+    - "#fb6202"
+    - "#fe9e01"
+  angle: 135
+  textColor: "#fff4e2"

@@ -38,13 +38,14 @@ func (engineInstance *Engine) submitSiteWideTasks(ctx context.Context, group *er
 	group.Go(func() error {
 		engineInstance.Assets.WaitForAvailability(ctx, assetsReadySignal)
 		return engineInstance.renderPagination(renderPaginationOptions{
-			workingContext: ctx,
-			allPosts:       metadataContext.AllItems,
-			pinnedItems:    metadataContext.PinnedItems,
-			force:          engineInstance.Cfg.ShouldForceRebuild,
-			taxonomies:     metadataContext.Taxonomies,
-			showcaseMath:   metadataContext.ShowcaseMath,
-			showcaseD2:     metadataContext.ShowcaseD2,
+			workingContext:  ctx,
+			allPosts:        metadataContext.AllItems,
+			pinnedItems:     metadataContext.PinnedItems,
+			force:           engineInstance.Cfg.ShouldForceRebuild,
+			taxonomies:      metadataContext.Taxonomies,
+			showcaseMath:    metadataContext.ShowcaseMath,
+			showcaseD2:      metadataContext.ShowcaseD2,
+			showcaseMermaid: metadataContext.ShowcaseMermaid,
 		})
 	})
 	group.Go(func() error {
@@ -277,13 +278,14 @@ func (engineInstance *Engine) RenderSiteWide(ctx context.Context, metadataContex
 	// Pagination — always update index.html with the latest content list.
 	errorGroup.Go(func() error {
 		return engineInstance.renderPagination(renderPaginationOptions{
-			workingContext: siteWideCtx,
-			allPosts:       metadataContext.AllItems,
-			pinnedItems:    metadataContext.PinnedItems,
-			force:          false,
-			taxonomies:     metadataContext.Taxonomies,
-			showcaseMath:   metadataContext.ShowcaseMath,
-			showcaseD2:     metadataContext.ShowcaseD2,
+			workingContext:  siteWideCtx,
+			allPosts:        metadataContext.AllItems,
+			pinnedItems:     metadataContext.PinnedItems,
+			force:           false,
+			taxonomies:      metadataContext.Taxonomies,
+			showcaseMath:    metadataContext.ShowcaseMath,
+			showcaseD2:      metadataContext.ShowcaseD2,
+			showcaseMermaid: metadataContext.ShowcaseMermaid,
 		})
 	})
 

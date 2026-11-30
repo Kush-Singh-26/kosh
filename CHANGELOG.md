@@ -1,5 +1,14 @@
 # Changelog
 
+## [v3.1] - 2026-11-30
+
+### Changed
+- Rebuild the project site as a self-documenting docs site on the `kosh-theme-docs` theme.
+
+### Fixed
+- Keep shortcode and admonition markers inside fenced and inline code literal.
+- Allow non-PNG site logos in the favicon link.
+
 ## [v3] - 2026-11-22
 
 ### Changed

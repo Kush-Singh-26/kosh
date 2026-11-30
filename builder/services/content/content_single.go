@@ -423,7 +423,7 @@ func (service *contentService) renderFinalPage(destPath, htmlContent, relPrefix,
 		NavigationTree:  nav.navigationTree,
 	}
 
-	PopulateShowcaseHTML(&pageData, renderedMath, renderedD2)
+	PopulateShowcaseHTML(&pageData, renderedMath, renderedD2, renderedMermaid)
 	return service.renderer.RenderPage(destPath, pageData)
 }
 

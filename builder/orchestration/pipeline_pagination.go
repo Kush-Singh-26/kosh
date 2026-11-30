@@ -9,13 +9,14 @@ import (
 )
 
 type renderPaginationOptions struct {
-	workingContext context.Context
-	allPosts       []models.ContentMetadata
-	pinnedItems    []models.ContentMetadata
-	force          bool
-	taxonomies     map[string]models.TaxonomyData
-	showcaseMath   template.HTML
-	showcaseD2     template.HTML
+	workingContext  context.Context
+	allPosts        []models.ContentMetadata
+	pinnedItems     []models.ContentMetadata
+	force           bool
+	taxonomies      map[string]models.TaxonomyData
+	showcaseMath    template.HTML
+	showcaseD2      template.HTML
+	showcaseMermaid template.HTML
 }
 
 func (engineInstance *Engine) renderPagination(options renderPaginationOptions) error {
@@ -26,20 +27,21 @@ func (engineInstance *Engine) renderPagination(options renderPaginationOptions) 
 	taxonomies := options.taxonomies
 
 	return generators.RenderPagination(generators.PaginationOptions{
-		ShowcaseMath: options.showcaseMath,
-		ShowcaseD2:   options.showcaseD2,
-		Ctx:          workingContext,
-		Cfg:          engineInstance.Cfg,
-		Sink:         engineInstance.artifactSink,
-		Render:       engineInstance.Deps.Render,
-		Cache:        engineInstance.Deps.Cache,
-		SourceFs:     engineInstance.Deps.SourceFs,
-		AllPosts:     allPosts,
-		PinnedItems:  pinnedItems,
-		Force:        force,
-		Logger:       engineInstance.Deps.Logger,
-		LogoPath:     engineInstance.GetLogoPath(),
-		Taxonomies:   taxonomies,
+		ShowcaseMath:    options.showcaseMath,
+		ShowcaseD2:      options.showcaseD2,
+		ShowcaseMermaid: options.showcaseMermaid,
+		Ctx:             workingContext,
+		Cfg:             engineInstance.Cfg,
+		Sink:            engineInstance.artifactSink,
+		Render:          engineInstance.Deps.Render,
+		Cache:           engineInstance.Deps.Cache,
+		SourceFs:        engineInstance.Deps.SourceFs,
+		AllPosts:        allPosts,
+		PinnedItems:     pinnedItems,
+		Force:           force,
+		Logger:          engineInstance.Deps.Logger,
+		LogoPath:        engineInstance.GetLogoPath(),
+		Taxonomies:      taxonomies,
 	})
 }
 

@@ -22,13 +22,21 @@ parser -> renderer: AST
 renderer -> workers: page tasks
 workers -> output: HTML + assets
 `
+
+	showcaseMermaidCode = `flowchart LR
+  source[Markdown] --> build[Build]
+  build --> svg[Inline SVG]
+  svg --> page[Static HTML]
+`
 )
 
-// PopulateShowcaseHTML sets the ShowcaseMath and ShowcaseD2 fields on PageData
-// from the rendered SSR maps, falling back to placeholders for late-pass replacement.
-func PopulateShowcaseHTML(data *models.PageData, renderedMath map[string]string, renderedD2 map[string]models.SSRThemePair) {
+// PopulateShowcaseHTML sets the ShowcaseMath, ShowcaseD2, and ShowcaseMermaid
+// fields on PageData from the rendered SSR maps, falling back to placeholders
+// for late-pass replacement.
+func PopulateShowcaseHTML(data *models.PageData, renderedMath map[string]string, renderedD2 map[string]models.SSRThemePair, renderedMermaid map[string]string) {
 	mathHash := native.HashContent("mathml-block", showcaseLaTeX)
 	d2Hash := native.HashContent("d2", showcaseD2Code)
+	mermaidHash := native.HashContent("mermaid", showcaseMermaidCode)
 
 	if renderedMath != nil {
 		if html, ok := renderedMath[mathHash]; ok && html != "" {
@@ -46,6 +54,15 @@ func PopulateShowcaseHTML(data *models.PageData, renderedMath map[string]string,
 	}
 	if data.ShowcaseD2 == "" {
 		data.ShowcaseD2 = template.HTML("<!--KOSH_D2:" + d2Hash + "-->")
+	}
+
+	if renderedMermaid != nil {
+		if svg, ok := renderedMermaid[mermaidHash]; ok && svg != "" {
+			data.ShowcaseMermaid = template.HTML(mdParser.MermaidFigureHTML(svg))
+		}
+	}
+	if data.ShowcaseMermaid == "" {
+		data.ShowcaseMermaid = template.HTML("<!--KOSH_MERMAID:" + mermaidHash + "-->")
 	}
 }
 
@@ -113,7 +130,7 @@ func (service *contentService) renderSSRGlobal(ctx context.Context, tasks []rend
 	allMath, allD2, allMermaid := collectExpressions(tasks)
 
 	// Inject showcase examples so the docs landing page gets real SSR output.
-	injectShowcaseExamples(allMath, allD2)
+	injectShowcaseExamples(allMath, allD2, allMermaid)
 
 	if len(allMath) == 0 && len(allD2) == 0 && len(allMermaid) == 0 {
 		return nil, nil, nil
@@ -404,10 +421,10 @@ func (service *contentService) replaceExpressionsInTasks(tasks []renderTask, ren
 	replaceWg.Wait()
 }
 
-// injectShowcaseExamples injects the landing page's hardcoded LaTeX and D2
-// showcase expressions into the SSR pipeline so they get rendered by KaTeX/D2
-// and made available for late-pass replacement in the template.
-func injectShowcaseExamples(allMath map[string]models.MathExpression, allD2 map[string]models.D2Expression) {
+// injectShowcaseExamples injects the landing page's hardcoded LaTeX, D2, and
+// Mermaid showcase expressions into the SSR pipeline so they get rendered and
+// made available for late-pass replacement in the template.
+func injectShowcaseExamples(allMath map[string]models.MathExpression, allD2 map[string]models.D2Expression, allMermaid map[string]models.MermaidExpression) {
 	latexHash := native.HashContent("mathml-block", showcaseLaTeX)
 	if _, exists := allMath[latexHash]; !exists {
 		allMath[latexHash] = models.MathExpression{
@@ -422,6 +439,14 @@ func injectShowcaseExamples(allMath map[string]models.MathExpression, allD2 map[
 		allD2[d2Hash] = models.D2Expression{
 			Code: showcaseD2Code,
 			Hash: d2Hash,
+		}
+	}
+
+	mermaidHash := native.HashContent("mermaid", showcaseMermaidCode)
+	if _, exists := allMermaid[mermaidHash]; !exists {
+		allMermaid[mermaidHash] = models.MermaidExpression{
+			Code: showcaseMermaidCode,
+			Hash: mermaidHash,
 		}
 	}
 }

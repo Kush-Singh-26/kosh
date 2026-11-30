@@ -7,7 +7,6 @@ import (
 	"github.com/yuin/goldmark/ast"
 
 	"github.com/Kush-Singh-26/kosh/builder/models"
-	"github.com/Kush-Singh-26/kosh/builder/pools"
 )
 
 var mermaidLateReplaceRe = regexp.MustCompile(`<!--KOSH_MERMAID:([a-f0-9]+)-->(?:<!--KOSH_MERMAID_REG:([a-f0-9]+):([^:]+):([^:]+)-->)?`)
@@ -17,6 +16,12 @@ type mermaidBlockInfo struct {
 	node *ast.FencedCodeBlock
 	code string
 	hash string
+}
+
+// MermaidFigureHTML wraps a rendered Mermaid SVG in the diagram container.
+func MermaidFigureHTML(svg string) string {
+	return `<div class="mermaid-container" data-diagram="true">` + svg +
+		`<span class="zoom-hint">Click to zoom</span></div>`
 }
 
 // ReplaceMermaidExpressions replaces Mermaid placeholders in HTML with rendered SVG output.
@@ -29,14 +34,7 @@ func ReplaceMermaidExpressions(htmlContent string, expressions []models.MermaidE
 	for _, expr := range expressions {
 		if svg, ok := rendered[expr.Hash]; ok {
 			placeholder := "<!--KOSH_MERMAID:" + expr.Hash + "-->"
-			buf := pools.SharedBufferPool.Get()
-			buf.WriteString(`<div class="mermaid-container" data-diagram="true">`)
-			buf.WriteString(svg)
-			buf.WriteString(`<span class="zoom-hint">Click to zoom</span></div>`)
-
-			replacement := buf.String()
-			pools.SharedBufferPool.Put(buf)
-			replacements = append(replacements, placeholder, replacement)
+			replacements = append(replacements, placeholder, MermaidFigureHTML(svg))
 		}
 	}
 
@@ -94,13 +92,6 @@ func LateReplaceMermaid(htmlContent string, rendered map[string]string) string {
 			return match
 		}
 
-		buf := pools.SharedBufferPool.Get()
-		defer pools.SharedBufferPool.Put(buf)
-
-		buf.WriteString(`<div class="mermaid-container" data-diagram="true">`)
-		buf.WriteString(svg)
-		buf.WriteString(`<span class="zoom-hint">Click to zoom</span></div>`)
-
-		return buf.String()
+		return MermaidFigureHTML(svg)
 	})
 }

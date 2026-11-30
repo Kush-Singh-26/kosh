@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path/filepath"
 	"runtime"
 	"runtime/pprof"
 
@@ -140,7 +141,7 @@ func runWatchBuild(ctx context.Context, filteredArgs []string) {
 	maybePrintPhaseTimings()
 	maybeWritePhaseTimings()
 
-	watchDirs := []string{engine.Cfg.ContentDir, engine.Cfg.TemplateDir, engine.Cfg.LayoutsDir, engine.Cfg.StaticDir, "kosh.yaml"}
+	watchDirs := []string{engine.Cfg.ContentDir, engine.Cfg.TemplateDir, engine.Cfg.LayoutsDir, engine.Cfg.StaticDir, filepath.Join(engine.Cfg.SiteRoot, "data"), "kosh.yaml"}
 	watcher, err := watch.New(watchDirs, func(event watch.Event) {
 		orchestration.DevLogRebuild("Change detected: " + event.Name)
 		timeutil.ResetPhaseTracking()

@@ -1,0 +1,215 @@
+# Landing page content for the Kosh docs theme.
+
+docsRoot: "/docs/"
+brand:
+  accent: "#fb6202"
+  ink: "#171008"
+
+nav:
+  logo:
+    svg: |
+      <svg viewBox="0 0 32 32" role="img" aria-label="Kosh">
+        <rect width="32" height="32" rx="8" fill="#171008"/>
+        <path d="M7 8h18l-2.5 4H7z" fill="#fe9e01"/>
+        <path d="M7 14h12l-2.5 4H7z" fill="#fb6202"/>
+        <path d="M7 20h18l-2.5 4H7z" fill="#fee901"/>
+      </svg>
+    text: "Kosh"
+  links:
+    - text: "Features"
+      href: "#features"
+    - text: "Pipeline"
+      href: "#pipeline"
+    - text: "Docs"
+      href: "/docs/"
+    - text: "GitHub"
+      href: "https://github.com/Kush-Singh-26/kosh"
+  cta:
+    text: "Get Started"
+    href: "#install"
+
+hero:
+  enabled: true
+  title: "Write in Markdown.<br><em>Build a static site.</em>"
+  description: "Kosh turns Markdown, templates, and static assets into a site you can deploy. It also builds search, feeds, and sitemaps."
+  buttons:
+    - text: "Install Kosh"
+      href: "#install"
+      variant: "primary"
+    - text: "Read the Docs"
+      href: "/docs/"
+      variant: "secondary"
+  stats:
+    - value: "v3.1"
+      label: "Release"
+    - value: "Go"
+      label: "Written in"
+    - value: "WASM"
+      label: "Browser search"
+  demo:
+    enabled: true
+    title: "kosh serve --dev"
+    logo:
+      - "██╗  ██╗ ██████╗ ███████╗██╗  ██╗"
+      - "██║ ██╔╝██╔═══██╗██╔════╝██║  ██║"
+      - "█████╔╝ ██║   ██║███████╗███████║"
+      - "██╔═██╗ ██║   ██║╚════██║██╔══██║"
+      - "██║  ██╗╚██████╔╝███████║██║  ██║"
+      - "╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝"
+    badge:
+      brand: "Kosh v3.1"
+      mode: "Live Preview"
+      sys: "(linux/amd64)"
+    config:
+      - label: "Base URL"
+        value: "http://localhost:2604"
+      - label: "Theme"
+        value: "kosh-theme-docs"
+      - label: "Output"
+        value: "public"
+    logs:
+      - time: "21:21:45"
+        level: "OK"
+        text: "Metadata Scan"
+        meta: "12ms"
+      - time: "21:21:45"
+        level: "INF"
+        text: "Mermaid batch render total=1 workers=12"
+      - time: "21:21:47"
+        level: "OK"
+        text: "Processing Posts"
+        meta: "2.3s"
+      - time: "21:21:47"
+        level: "OK"
+        text: "Site-wide Rendering"
+        meta: "3ms"
+      - time: "21:21:47"
+        level: "OK"
+        text: "Building Assets"
+        meta: "2.3s"
+      - time: "21:21:47"
+        level: "OK"
+        text: "Publishing"
+        meta: "30ms"
+    summary:
+      time: "21:21:47"
+      level: "OK"
+      text: "Build Complete in 2.3s"
+    stats:
+      - label: "Posts"
+        value: "14 rendered"
+      - label: "Assets"
+        value: "14 processed"
+      - label: "Cache"
+        value: "100% hit rate"
+    foot:
+      - time: "21:21:47"
+        level: "INF"
+        text: "Watch mode active. Waiting for changes..."
+      - time: "21:21:47"
+        level: "RDY"
+        text: "Live Preview: http://localhost:2604"
+
+marquee:
+  enabled: true
+  items:
+    - "Markdown pages · incremental dev builds"
+    - "Math and diagrams rendered during the build"
+    - "Search in the browser · RSS and sitemap"
+    - "Hashed assets · WebP images · social cards"
+    - "Markdown pages · incremental dev builds"
+    - "Math and diagrams rendered during the build"
+
+features:
+  enabled: true
+  tag: "What Kosh does"
+  title: "Build a site from Markdown"
+  lead: "Kosh reads your content and theme, then writes the generated site to your output directory. Your source files stay untouched."
+
+showcase:
+  enabled: true
+  tag: "Build-time rendering"
+  title: "Math and diagrams, ready at build time"
+  lead: "Kosh renders supported math and diagrams while building the site, so readers see them without a separate rendering step in the browser."
+  panels:
+    - label: "LaTeX source → rendered math"
+      badge: "Pre-rendered"
+      source: |
+        \text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+      render: "math"
+    - label: "D2 source → diagram"
+      badge: "Pre-rendered"
+      source: |
+        direction: right
+
+        content -> parser: ".md files"
+        parser -> renderer: AST
+        renderer -> workers: page tasks
+        workers -> output: HTML + assets
+      render: "d2"
+    - label: "Mermaid source → diagram"
+      badge: "Pre-rendered"
+      source: |
+        flowchart LR
+          source[Markdown] --> build[Build]
+          build --> svg[Inline SVG]
+          svg --> page[Static HTML]
+      render: "mermaid"
+
+pipeline:
+  enabled: true
+  tag: "Clean build pipeline"
+  title: "Build, check, then publish"
+  lead: "Clean builds write to a staging directory first. Kosh publishes the new output after the build succeeds, leaving the previous site in place if it fails."
+  steps:
+    - number: 1
+      title: "Scan"
+      body: "Kosh reads page metadata and frontmatter across the site."
+    - number: 2
+      title: "Parse"
+      body: "Markdown is parsed into pages, with links and figures processed along the way."
+    - number: 3
+      title: "Render"
+      body: "Kosh renders pages and handles supported math and diagrams."
+    - number: 4
+      title: "Stage"
+      body: "For a clean build, generated pages, assets, and indexes go into a staging directory."
+      badge: "Staging"
+    - number: 5
+      title: "Swap"
+      body: "After a successful clean build, Kosh publishes the new output. If the build fails, the previous site stays in place."
+
+perf:
+  enabled: false
+
+philosophy:
+  enabled: true
+  quote: "The work is the writing. The build should make it ready for the world."
+  attribution: "Kosh"
+
+cta:
+  enabled: true
+  label: "Get started"
+  title: "Build your site with Kosh."
+  subtitle: "Install Kosh, edit your Markdown, then run kosh build to publish the site."
+  buttons:
+    - text: "Read the documentation"
+      href: "/docs/"
+      variant: "primary"
+    - text: "View on GitHub"
+      href: "https://github.com/Kush-Singh-26/kosh"
+      variant: "secondary"
+  install:
+    enabled: true
+    label: "Install"
+    command: "CGO_ENABLED=1 go install github.com/Kush-Singh-26/kosh/cmd/kosh@latest"
+
+footer:
+  logoName: "static site generator"
+  links:
+    - text: "Docs"
+      href: "/docs/"
+    - text: "GitHub"
+      href: "https://github.com/Kush-Singh-26/kosh"
+  copyright: "Built with Kosh"
+  copyrightURL: "https://github.com/Kush-Singh-26/kosh"

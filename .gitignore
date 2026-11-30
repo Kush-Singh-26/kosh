@@ -33,11 +33,11 @@ Desktop.ini
 *.dll
 *.so
 *.dylib
-test
+/test
 bin/
-main  # In case you name your binary 'main'
+/main  # In case you name your binary 'main'
 tmp/
-kosh
+/kosh
 
 # 6. Editor/IDE Configs
 .vscode/
@@ -90,4 +90,16 @@ builder/orchestration/social-cards/*.webp
 .qwen
 .impeccable.md
 test-site/
+migrated_site/
 *.wasm
+
+# Leftovers from interrupted/old builds
+public.tmp-*/
+public.bak-*/
+public_deleting_*/
+.kosh-cache_deleting_*/
+builder/run/
+internal/build/
+.desloppify/
+.claude/
+*.patch

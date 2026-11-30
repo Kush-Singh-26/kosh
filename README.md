@@ -6,7 +6,7 @@ Kosh is a high-performance static site generator written in Go. It focuses on fa
 
 ## Current State
 
-- Version: `v3`
+- Version: `v3.1`
 - Status: production-ready
 - Best benchmarked image settings on the reference Windows machine:
   - `imageWorkers: 8`

@@ -19,6 +19,15 @@ var (
 	argRegex          = regexp.MustCompile(`(\w+)\s*=\s*("([^"]*)"|'([^']*)'|(\S+))`)
 	admonitionOpenRe  = regexp.MustCompile(`(?m)^( *):::(note|warning|info|tip|danger)([ \t]+(.*?))?$`)
 	admonitionCloseRe = regexp.MustCompile(`(?m)^ *:::$`)
+	fenceOpenRe       = regexp.MustCompile("^ {0,3}(`{3,}|~{3,})")
+	inlineCodeRe      = regexp.MustCompile("`[^`\n]*`")
+)
+
+// Sentinels used to hide shortcode and admonition markers inside code while
+// the rest of the document is processed.
+const (
+	shortcodeMask  = "\x00KOSH_SC\x00"
+	admonitionMask = "\x00KOSH_AD\x00"
 )
 
 // Processor handles shortcode parsing and rendering.
@@ -69,11 +78,13 @@ func (p *Processor) SetRenderer(renderer func([]byte) ([]byte, error)) {
 
 // Process parses and renders all shortcodes in the given markdown.
 func (p *Processor) Process(markdown []byte) ([]byte, error) {
+	// Code samples must stay literal: hide their markers before processing.
+	markdown = maskCode(markdown)
 	// First convert ::: admonition blocks to callout shortcodes
 	markdown = p.processAdmonitions(markdown)
 
 	if !bytes.Contains(markdown, []byte("{{<")) {
-		return markdown, nil
+		return unmaskCode(markdown), nil
 	}
 
 	var result bytes.Buffer
@@ -117,7 +128,71 @@ func (p *Processor) Process(markdown []byte) ([]byte, error) {
 			remaining = remaining[openingTagLen:]
 		}
 	}
-	return result.Bytes(), nil
+	return unmaskCode(result.Bytes()), nil
+}
+
+// maskCode replaces shortcode and admonition markers inside fenced code blocks
+// and inline code spans with sentinels so they are emitted literally.
+// shortcut: fences indented 4+ spaces are treated as prose; upgrade to a full
+// CommonMark block scanner if nested-list code samples start expanding.
+func maskCode(md []byte) []byte {
+	var out bytes.Buffer
+	out.Grow(len(md))
+	var fence []byte
+	for _, line := range bytes.SplitAfter(md, []byte("\n")) {
+		if fence != nil {
+			out.Write(maskMarkers(line))
+			if isFenceClose(bytes.TrimLeft(line, " "), fence) {
+				fence = nil
+			}
+			continue
+		}
+		if m := fenceOpenRe.FindSubmatch(line); m != nil {
+			fence = m[1]
+			out.Write(line)
+			continue
+		}
+		out.Write(maskInlineCode(line))
+	}
+	return out.Bytes()
+}
+
+// maskInlineCode masks only the backtick spans of a non-code line.
+func maskInlineCode(line []byte) []byte {
+	var out bytes.Buffer
+	for {
+		loc := inlineCodeRe.FindIndex(line)
+		if loc == nil {
+			out.Write(line)
+			return out.Bytes()
+		}
+		out.Write(line[:loc[0]])
+		out.Write(maskMarkers(line[loc[0]:loc[1]]))
+		line = line[loc[1]:]
+	}
+}
+
+func maskMarkers(b []byte) []byte {
+	b = bytes.ReplaceAll(b, []byte("{{<"), []byte(shortcodeMask))
+	return bytes.ReplaceAll(b, []byte(":::"), []byte(admonitionMask))
+}
+
+func unmaskCode(b []byte) []byte {
+	b = bytes.ReplaceAll(b, []byte(shortcodeMask), []byte("{{<"))
+	return bytes.ReplaceAll(b, []byte(admonitionMask), []byte(":::"))
+}
+
+// isFenceClose reports whether a trimmed line closes the given fence. A closing
+// fence may be longer than the opening one and carries no info string.
+func isFenceClose(line, fence []byte) bool {
+	if len(line) < len(fence) || line[0] != fence[0] {
+		return false
+	}
+	i := 0
+	for i < len(line) && line[i] == fence[0] {
+		i++
+	}
+	return i >= len(fence) && len(bytes.TrimSpace(line[i:])) == 0
 }
 
 func (p *Processor) handlePairedShortcode(result *bytes.Buffer, name, rawArgs string, remaining []byte, openingTagLen int, closingLoc []int) {

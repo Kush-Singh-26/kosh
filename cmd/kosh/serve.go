@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"path/filepath"
 
 	"github.com/spf13/cobra"
 
@@ -146,7 +147,7 @@ func setupDevEngine(cfg *config.Config) *orchestration.Engine {
 }
 
 func startWatcher(ctx context.Context, engine *orchestration.Engine) *watch.Watcher {
-	watchDirs := []string{engine.Cfg.ContentDir, engine.Cfg.TemplateDir, engine.Cfg.LayoutsDir, engine.Cfg.StaticDir, "kosh.yaml"}
+	watchDirs := []string{engine.Cfg.ContentDir, engine.Cfg.TemplateDir, engine.Cfg.LayoutsDir, engine.Cfg.StaticDir, filepath.Join(engine.Cfg.SiteRoot, "data"), "kosh.yaml"}
 
 	watcher, err := watch.New(watchDirs, func(event watch.Event) {
 		orchestration.DevLogChange(event.Name, "watch")

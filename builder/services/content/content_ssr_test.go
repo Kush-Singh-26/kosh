@@ -11,11 +11,13 @@ import (
 func TestInjectShowcaseExamples(t *testing.T) {
 	allMath := make(map[string]models.MathExpression)
 	allD2 := make(map[string]models.D2Expression)
+	allMermaid := make(map[string]models.MermaidExpression)
 
-	injectShowcaseExamples(allMath, allD2)
+	injectShowcaseExamples(allMath, allD2, allMermaid)
 
 	expectedMathHash := native.HashContent("mathml-block", showcaseLaTeX)
 	expectedD2Hash := native.HashContent("d2", showcaseD2Code)
+	expectedMermaidHash := native.HashContent("mermaid", showcaseMermaidCode)
 
 	if _, ok := allMath[expectedMathHash]; !ok {
 		t.Errorf("showcase math not injected at expected hash %s", expectedMathHash)
@@ -32,6 +34,13 @@ func TestInjectShowcaseExamples(t *testing.T) {
 	}
 	if allD2[expectedD2Hash].Code != showcaseD2Code {
 		t.Error("showcase D2 code mismatch")
+	}
+
+	if _, ok := allMermaid[expectedMermaidHash]; !ok {
+		t.Errorf("showcase Mermaid not injected at expected hash %s", expectedMermaidHash)
+	}
+	if allMermaid[expectedMermaidHash].Code != showcaseMermaidCode {
+		t.Error("showcase Mermaid code mismatch")
 	}
 
 	if expectedMathHash != "6ba6537b83f09738" {

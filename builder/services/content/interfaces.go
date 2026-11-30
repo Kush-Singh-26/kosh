@@ -22,15 +22,16 @@ import (
 
 // Result contains the aggregated results of content processing
 type Result struct {
-	allItems       []models.ContentMetadata
-	PinnedItems    []models.ContentMetadata
-	Taxonomies     map[string]models.TaxonomyData
-	TaxonomyMap    map[string]map[string][]models.ContentMetadata
-	indexedItems   []searchpkg.IndexedContent
-	anyItemChanged bool
-	Has404         bool
-	ShowcaseMath   template.HTML
-	ShowcaseD2     template.HTML
+	allItems        []models.ContentMetadata
+	PinnedItems     []models.ContentMetadata
+	Taxonomies      map[string]models.TaxonomyData
+	TaxonomyMap     map[string]map[string][]models.ContentMetadata
+	indexedItems    []searchpkg.IndexedContent
+	anyItemChanged  bool
+	Has404          bool
+	ShowcaseMath    template.HTML
+	ShowcaseD2      template.HTML
+	ShowcaseMermaid template.HTML
 }
 
 // Context holds aggregated content metadata ready for site-wide generators.
@@ -44,6 +45,7 @@ type Context struct {
 	AnyItemChanged      bool
 	ShowcaseMath        template.HTML
 	ShowcaseD2          template.HTML
+	ShowcaseMermaid     template.HTML
 }
 
 // ToContext converts a Result into its Context subset.
@@ -58,6 +60,7 @@ func (pr *Result) ToContext() *Context {
 		AnyItemChanged:      pr.anyItemChanged,
 		ShowcaseMath:        pr.ShowcaseMath,
 		ShowcaseD2:          pr.ShowcaseD2,
+		ShowcaseMermaid:     pr.ShowcaseMermaid,
 	}
 }
 

@@ -1,0 +1,37 @@
+# Feature cards for the Kosh landing page.
+
+- icon: |
+    <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+  title: "Incremental dev rebuilds"
+  description: "kosh serve --dev watches the source tree. Body-only edits rebuild a single page, while CSS and JS changes rebuild assets and re-render HTML with fresh hashes."
+  tag: "Watch mode · Single-page rebuilds"
+
+- icon: |
+    <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+  title: "Atomic, source-safe builds"
+  description: "Output is written to a staging directory and published with a single swap. A failed build rolls back, and content/ and static/ are never written to."
+  tag: "Staging · Rollback · Immutability"
+
+- icon: |
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  title: "Go + WASM search"
+  description: "The index and query engine are written in Go and compiled to WebAssembly. Ranking, prefix suggestions, and snippets run entirely in the browser."
+  tag: "BM25 · Snippets · Offline"
+
+- icon: |
+    <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg>
+  title: "Math and diagrams at build time"
+  description: "LaTeX is rendered to MathML and D2 and Mermaid diagrams to SVG during the build. Both are cached in BoltDB so unchanged blocks never render twice."
+  tag: "LaTeX · D2 · Mermaid"
+
+- icon: |
+    <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3V3z"/><path d="M8 7l-4 5 4 5"/><path d="M16 7l4 5-4 5"/><path d="M13 5l-2 14"/></svg>
+  title: "Bundled, fingerprinted assets"
+  description: "esbuild bundles theme CSS and JS into hashed files. HTML always references the current asset map, and eligible images are converted to WebP."
+  tag: "esbuild · Hashing · WebP"
+
+- icon: |
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="12" y1="7" x2="5" y2="17"/><line x1="12" y1="7" x2="19" y2="17"/><line x1="5" y1="19" x2="19" y2="19"/></svg>
+  title: "Generators included"
+  description: "Sitemaps, RSS, PWA manifests, social cards, a knowledge graph, and a search index are built from the same content model with a few config flags."
+  tag: "RSS · Sitemap · Graph · PWA"

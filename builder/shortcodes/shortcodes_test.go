@@ -68,6 +68,60 @@ func TestShortcodes(t *testing.T) {
 	}
 }
 
+func TestShortcodesInsideCodeStayLiteral(t *testing.T) {
+	processor, err := New(afero.NewMemMapFs(), "")
+	if err != nil {
+		t.Fatalf("Failed to create shortcode processor: %v", err)
+	}
+
+	tests := []struct {
+		name     string
+		markdown string
+	}{
+		{"fenced shortcode", "```markdown\n{{< callout type=\"tip\" title=\"Shortcut\" >}}\nHi\n{{< /callout >}}\n```"},
+		{"fenced admonition", "```markdown\n:::note Read this first\nBody\n:::\n```"},
+		{"fenced tilde", "~~~\n{{< youtube id=\"abc\" >}}\n~~~"},
+		{"longer closing fence", "```\n{{< callout >}}x{{< /callout >}}\n````"},
+		{"inline code", "Use `{{< callout >}}` and `:::note` to render a box."},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := processor.Process([]byte(tt.markdown))
+			if err != nil {
+				t.Fatalf("Process failed: %v", err)
+			}
+			if string(got) != tt.markdown {
+				t.Errorf("code sample was modified\nGot: %s", got)
+			}
+		})
+	}
+}
+
+func TestShortcodeBodyWithFencedCode(t *testing.T) {
+	processor, err := New(afero.NewMemMapFs(), "")
+	if err != nil {
+		t.Fatalf("Failed to create shortcode processor: %v", err)
+	}
+
+	markdown := "{{< details summary=\"Example\" >}}\n```markdown\n{{< youtube id=\"abc\" >}}\n```\n{{< /details >}}"
+	got, err := processor.Process([]byte(markdown))
+	if err != nil {
+		t.Fatalf("Process failed: %v", err)
+	}
+
+	output := string(got)
+	if !strings.Contains(output, `class="shortcode-details"`) {
+		t.Errorf("details shortcode was not rendered: %s", output)
+	}
+	if strings.Contains(output, `shortcode-youtube`) {
+		t.Errorf("shortcode inside the code fence was expanded: %s", output)
+	}
+	if !strings.Contains(output, `{{< youtube id="abc" >}}`) {
+		t.Errorf("code sample lost its literal shortcode: %s", output)
+	}
+}
+
 func TestMismatchedTags(t *testing.T) {
 	fs := afero.NewMemMapFs()
 	processor, err := New(fs, "")

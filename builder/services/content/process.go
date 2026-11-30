@@ -238,12 +238,12 @@ func (service *contentService) ProcessStreaming(opts ProcessOptions) (*Result, e
 	service.rerenderHomePage(processCtx.allItems, processCtx.pinnedItems)
 
 	var showcasePD models.PageData
-	PopulateShowcaseHTML(&showcasePD, renderedMath, renderedD2)
+	PopulateShowcaseHTML(&showcasePD, renderedMath, renderedD2, renderedMermaid)
 
 	return &Result{
 		allItems: processCtx.allItems, PinnedItems: processCtx.pinnedItems, TaxonomyMap: processCtx.taxonomyMap,
 		indexedItems: processCtx.indexedItems, anyItemChanged: processCtx.anyItemChanged.Load(), Has404: false,
-		ShowcaseMath: showcasePD.ShowcaseMath, ShowcaseD2: showcasePD.ShowcaseD2,
+		ShowcaseMath: showcasePD.ShowcaseMath, ShowcaseD2: showcasePD.ShowcaseD2, ShowcaseMermaid: showcasePD.ShowcaseMermaid,
 	}, nil
 }
 
@@ -474,7 +474,7 @@ func (service *contentService) renderSingleTask(renderTaskInstance renderTask, r
 		SSRMermaid:      renderedMermaid,
 		NavigationTree:  nav.navigationTree,
 	}
-	PopulateShowcaseHTML(&pageData, renderedMath, renderedD2)
+	PopulateShowcaseHTML(&pageData, renderedMath, renderedD2, renderedMermaid)
 	if err := service.renderer.RenderPage(renderTaskInstance.destinationPath, pageData); err != nil {
 		return err
 	}
