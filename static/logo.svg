@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Kosh">
+        <rect width="32" height="32" rx="8" fill="#171008"/>
+        <path d="M7 8h18l-2.5 4H7z" fill="#fe9e01"/>
+        <path d="M7 14h12l-2.5 4H7z" fill="#fb6202"/>
+        <path d="M7 20h18l-2.5 4H7z" fill="#fee901"/>
+</svg>
