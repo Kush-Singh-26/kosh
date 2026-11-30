@@ -19,7 +19,6 @@ imageWorkers: 8
 navbar:
   home:
     title: "Kosh"
-    btnLabel: "Docs"
   section:
     title: "Kosh Docs"
     btnLabel: "Home"

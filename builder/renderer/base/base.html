@@ -119,7 +119,7 @@
                 {{ . }}
             {{ else }}
                 {{ block "navbar-identity" . }}
-                    <a href="{{ if or (hasPrefix .Navbar.TitleURL "http") (hasPrefix .Navbar.TitleURL "/") }}{{ .Navbar.TitleURL }}{{ else }}{{ relativize .BaseURL .RelativePrefix "/" }}{{ end }}" class="site-title">
+                    <a href="{{ if or (hasPrefix .Navbar.TitleURL "http") (hasPrefix .Navbar.TitleURL "//") }}{{ .Navbar.TitleURL }}{{ else if hasPrefix .Navbar.TitleURL "/" }}{{ relativize $.BaseURL $.RelativePrefix .Navbar.TitleURL }}{{ else }}{{ .Navbar.TitleURL }}{{ end }}" class="site-title">
                         {{ if .Config.GetLogo }}
                         <img src="{{ relativize .BaseURL .RelativePrefix (printf "/%s" .Config.GetLogo) }}" alt="Logo" class="site-logo" width="32" height="32" fetchpriority="high" loading="eager">
                         {{ end }}
@@ -130,13 +130,13 @@
             <nav>
                 <div class="desktop-nav">
                     {{ if .Navbar.BtnLabel }}
-                    <a href="{{ .Navbar.BtnURL }}" class="nav-btn" aria-label="{{ .Navbar.BtnLabel }}" title="{{ .Navbar.BtnLabel }}">
+                    <a href="{{ if or (hasPrefix .Navbar.BtnURL "http") (hasPrefix .Navbar.BtnURL "//") }}{{ .Navbar.BtnURL }}{{ else if hasPrefix .Navbar.BtnURL "/" }}{{ relativize $.BaseURL $.RelativePrefix .Navbar.BtnURL }}{{ else }}{{ .Navbar.BtnURL }}{{ end }}" class="nav-btn" aria-label="{{ .Navbar.BtnLabel }}" title="{{ .Navbar.BtnLabel }}">
                         {{ .Navbar.BtnLabel }}
                     </a>
                     {{ end }}
                     {{ range .Config.GetMenu }}
                     {{ if .URL }}
-                    <a href="{{ if or (hasPrefix .URL "http") (hasPrefix .URL "/") }}{{ .URL }}{{ else }}{{ relativize $.BaseURL $.RelativePrefix .URL }}{{ end }}" {{ if .Target }}target="{{ .Target }}"{{ end }} {{ if .ID }}id="{{ .ID }}"{{ end }} {{ if .Class }}class="{{ .Class }}"{{ end }} aria-label="{{ .Name }}" title="{{ .Name }}">
+                    <a href="{{ if or (hasPrefix .URL "http") (hasPrefix .URL "//") }}{{ .URL }}{{ else }}{{ relativize $.BaseURL $.RelativePrefix .URL }}{{ end }}" {{ if .Target }}target="{{ .Target }}"{{ end }} {{ if .ID }}id="{{ .ID }}"{{ end }} {{ if .Class }}class="{{ .Class }}"{{ end }} aria-label="{{ .Name }}" title="{{ .Name }}">
                         {{ .Name }}
                     </a>
                     {{ else }}
@@ -184,13 +184,13 @@
         </div>
         <div class="mobile-menu-content">
             {{ if .Navbar.BtnLabel }}
-            <a href="{{ .Navbar.BtnURL }}" class="mobile-nav-link">
+            <a href="{{ if or (hasPrefix .Navbar.BtnURL "http") (hasPrefix .Navbar.BtnURL "//") }}{{ .Navbar.BtnURL }}{{ else if hasPrefix .Navbar.BtnURL "/" }}{{ relativize $.BaseURL $.RelativePrefix .Navbar.BtnURL }}{{ else }}{{ .Navbar.BtnURL }}{{ end }}" class="mobile-nav-link">
                 {{ .Navbar.BtnLabel }}
             </a>
             {{ end }}
             {{ range .Config.GetMenu }}
             {{ if .URL }}
-            <a href="{{ if or (hasPrefix .URL "http") (hasPrefix .URL "/") }}{{ .URL }}{{ else }}{{ relativize $.BaseURL $.RelativePrefix .URL }}{{ end }}"
+            <a href="{{ if or (hasPrefix .URL "http") (hasPrefix .URL "//") }}{{ .URL }}{{ else }}{{ relativize $.BaseURL $.RelativePrefix .URL }}{{ end }}"
                {{ if .Target }}target="{{ .Target }}"{{ end }}
                {{ if .ID }}id="mobile-{{ .ID }}"{{ end }}
                {{ if .Class }}class="mobile-nav-link {{ .Class }}"{{ else }}class="mobile-nav-link"{{ end }}>
@@ -312,7 +312,7 @@
                         <div class="colophon-social">
                             {{ range $index, $item := .Config.GetFooterMenu }}
                             {{ if $index }}<span class="social-dot">&bull;</span>{{ end }}
-                            <a href="{{ if or (hasPrefix $item.URL "http") (hasPrefix $item.URL "/") }}{{ $item.URL }}{{ else }}{{ relativize $.BaseURL $.RelativePrefix $item.URL }}{{ end }}" {{ if $item.Target }}target="{{ $item.Target }}"{{ end }} rel="noopener">{{ $item.Name }}</a>
+                            <a href="{{ if or (hasPrefix $item.URL "http") (hasPrefix $item.URL "//") }}{{ $item.URL }}{{ else }}{{ relativize $.BaseURL $.RelativePrefix $item.URL }}{{ end }}" {{ if $item.Target }}target="{{ $item.Target }}"{{ end }} rel="noopener">{{ $item.Name }}</a>
                             {{ end }}
                         </div>
                         <div class="colophon-meta">
