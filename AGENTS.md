@@ -99,7 +99,7 @@ Cross-theme functionality lives in the kosh engine:
 
 ## Current Stable State
 
-- Version string in CLI: `v3`
+- Version string in CLI: `v3.1`
 - Production-ready
 - v2.0 introduces generalized taxonomy support and terminology changes (ContentMeta, ItemsPerPage)
 - Dev-mode correctness issues recently fixed:
